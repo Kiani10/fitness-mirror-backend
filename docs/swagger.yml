@@ -1,0 +1,81 @@
+swagger: "2.0"
+info:
+  title: Fitness Mirror API
+  description: API documentation for Fitness Mirror Backend
+  version: "1.0.0"
+
+schemes:
+  - http
+
+paths:
+  /user/get:
+    get:
+      tags:
+        - User
+      summary: Get user details
+      description: Fetches user details based on firebase_uid
+      parameters:
+        - name: firebase_uid
+          in: query
+          type: string
+          required: true
+          description: The Firebase UID of the user
+      responses:
+        200:
+          description: User details retrieved successfully
+          schema:
+            type: object
+            properties:
+              firebase_uid:
+                type: string
+              gender:
+                type: string
+              first_name:
+                type: string
+              last_name:
+                type: string
+              age:
+                type: integer
+              weight:
+                type: number
+                format: float
+        400:
+          description: firebase_uid is required
+        404:
+          description: User not found
+
+  /user/upsert:
+    post:
+      tags:
+        - User
+      summary: Create or update user profile
+      description: Creates a new user profile or updates an existing one
+      consumes:
+        - application/json
+      parameters:
+        - in: body
+          name: user
+          required: true
+          schema:
+            type: object
+            properties:
+              firebase_uid:
+                type: string
+              gender:
+                type: string
+              first_name:
+                type: string
+              last_name:
+                type: string
+              age:
+                type: integer
+              weight:
+                type: number
+                format: float
+      responses:
+        201:
+          description: User created successfully
+        200:
+          description: User updated successfully
+        400:
+          description: firebase_uid is required
