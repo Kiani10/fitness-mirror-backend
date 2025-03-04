@@ -67,7 +67,3 @@ def upsert_user():
     db.session.commit()
 
     return jsonify(standard_response("success", "User created successfully.", new_user.to_dict())), 201
-
-
-def allow():
-    pass
