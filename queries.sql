@@ -33,6 +33,47 @@ SELECT user, host, authentication_string FROM mysql.user WHERE user='root';
 ALTER USER 'root'@'localhost' IDENTIFIED BY 'fitness123';
 FLUSH PRIVILEGES;
 
+-- Thursday, March 13,2025
+CREATE TABLE fitness_planners (
+    planner_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    target_muscle_gain_kg FLOAT DEFAULT 2,
+    body_part ENUM('full body', 'chest', 'shoulder', 'legs', 'abs') NOT NULL,
+    total_days INT NOT NULL CHECK (total_days BETWEEN 12 AND 30),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    status ENUM('active', 'deactive') DEFAULT 'active',
+    FOREIGN KEY (user_id) REFERENCES user_profiles(id) ON DELETE CASCADE
+);
+
+CREATE TABLE exercise_plans (
+    exercise_id INT AUTO_INCREMENT PRIMARY KEY,
+    planner_id INT NOT NULL,
+    day_number INT NOT NULL CHECK (day_number BETWEEN 1 AND 30),
+    exercise_name VARCHAR(100) NOT NULL,
+    reps_or_duration INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (planner_id) REFERENCES fitness_planners(planner_id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE diet_plans (
+    diet_id INT AUTO_INCREMENT PRIMARY KEY,
+    planner_id INT NOT NULL,
+    day_number INT NOT NULL CHECK (day_number BETWEEN 1 AND 30),
+    meal_type ENUM('breakfast', 'lunch', 'dinner') NOT NULL,
+    meal_description TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (planner_id) REFERENCES fitness_planners(planner_id) ON DELETE CASCADE
+);
+
+SELECT * FROM fitness_planners
+SELECT * FROM exercise_plans
+Select * FROM diet_plans
+
+
+
 
 
 
