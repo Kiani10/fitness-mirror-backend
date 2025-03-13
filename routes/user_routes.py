@@ -7,7 +7,6 @@ from helpers.functions import standard_response  # Import helper function
 
 user_bp = Blueprint("user", __name__)
 
-### **1️⃣ Get User Profile by firebase_uid**
 @user_bp.route("/get", methods=["GET"])
 @swag_from("docs/swagger.yml", endpoint="/user/get")
 def get_user():
@@ -23,7 +22,6 @@ def get_user():
 
     return jsonify(standard_response("success", "User details retrieved successfully.", user.to_dict())), 200
 
-### **2️⃣ Create/Update User Profile**
 @user_bp.route("/upsert", methods=["POST"])
 @swag_from("docs/swagger.yml", endpoint="/user/upsert")
 def upsert_user():
