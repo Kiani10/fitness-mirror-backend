@@ -79,3 +79,100 @@ paths:
           description: User updated successfully
         400:
           description: firebase_uid is required
+
+  /fitness/generate:
+    post:
+      tags:
+        - Fitness
+      summary: Generate a new fitness planner
+      description: Generates a new fitness planner for the user and saves it to the database.
+      consumes:
+        - application/json
+      parameters:
+        - in: body
+          name: fitness_plan
+          required: true
+          schema:
+            type: object
+            properties:
+              firebase_uid:
+                type: string
+              age:
+                type: integer
+              weight:
+                type: number
+                format: float
+              target_muscle_gain_kg:
+                type: number
+                format: float
+                default: 2
+              days:
+                type: integer
+                default: 30
+              body_part:
+                type: string
+                enum: ["full body", "chest", "shoulder", "legs", "abs"]
+                default: "full body"
+              isIncluded:
+                type: boolean
+                default: false
+      responses:
+        201:
+          description: Fitness planner generated successfully
+        400:
+          description: Missing required fields
+        500:
+          description: Server error
+
+  /fitness/details:
+    get:
+      tags:
+        - Fitness
+      summary: Get fitness plan details by date
+      description: Fetches the exercise and diet plan for a user based on a given date.
+      parameters:
+        - name: firebase_uid
+          in: query
+          type: string
+          required: true
+          description: The Firebase UID of the user
+        - name: date
+          in: query
+          type: string
+          required: true
+          format: date
+          description: The date for which the fitness plan details are requested (YYYY-MM-DD).
+      responses:
+        200:
+          description: Fitness plan details retrieved successfully
+          schema:
+            type: object
+            properties:
+              planner_id:
+                type: integer
+              day_number:
+                type: integer
+              exercises:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    reps_or_duration:
+                      type: integer
+              diet:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    meal_type:
+                      type: string
+                    description:
+                      type: string
+        400:
+          description: Missing required fields
+        404:
+          description: No active fitness planner found for this date
+        500:
+          description: Server error

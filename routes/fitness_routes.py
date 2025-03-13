@@ -5,10 +5,12 @@ from models.user_model import UserProfile
 from helpers.generate_planner import FitnessPlan
 from datetime import datetime
 from helpers.functions import standard_response
+from flasgger import swag_from
 
 fitness_bp = Blueprint("fitness", __name__)
 
 @fitness_bp.route("/generate", methods=["POST"])
+@swag_from("docs/swagger.yml", endpoint="/fitness/generate")
 def generate_fitness_plan():
     """Generates a fitness plan for the user and saves it in the database."""
     data = request.json
@@ -42,6 +44,7 @@ def generate_fitness_plan():
 
 
 @fitness_bp.route("/details", methods=["GET"])
+@swag_from("docs/swagger.yml", endpoint="/fitness/details")
 def get_fitness_details():
     """Fetches exercise or diet plan for a user based on a date."""
     firebase_uid = request.args.get("firebase_uid")
