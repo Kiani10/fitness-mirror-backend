@@ -54,7 +54,7 @@ def upsert_user():
     # Create a new user with default values
     new_user = UserProfile(
         firebase_uid=firebase_uid,
-        gender=data.get("gender", "Not specified"),
+        gender=data.get("gender", "Other"),
         first_name=data.get("first_name", "Unknown"),
         last_name=data.get("last_name", "User"),
         age=data.get("age", 18),

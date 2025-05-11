@@ -68,13 +68,34 @@ CREATE TABLE diet_plans (
     FOREIGN KEY (planner_id) REFERENCES fitness_planners(planner_id) ON DELETE CASCADE
 );
 
+ALTER TABLE diet_plans
+ADD COLUMN is_breakfast_done TINYINT(1) DEFAULT 0,
+ADD COLUMN is_lunch_done TINYINT(1) DEFAULT 0,
+ADD COLUMN is_dinner_done TINYINT(1) DEFAULT 0;
+
+
 SELECT * FROM fitness_planners
 SELECT * FROM exercise_plans
-Select * FROM diet_plans
+Select * FROM diet_plans where planner_id = 3
+
+Select distinct exercise_name FROM exercise_plans where planner_id = 4
 
 
+SELECT * FROM user_profiles
+
+ALTER TABLE diet_plans
+DROP COLUMN is_breakfast_done,
+DROP COLUMN is_lunch_done,
+DROP COLUMN is_dinner_done;
+
+ALTER TABLE diet_plans
+ADD COLUMN status BOOLEAN DEFAULT FALSE;
 
 
+Update diet_plans set status = 0 where planner_id =3
+
+
+-- UPDATE fitness_planners SET start_date = '2025-04-30' where planner_id = 9
 
 
 

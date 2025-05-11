@@ -4,6 +4,8 @@ from models import db  # Import database instance
 from flasgger import Swagger
 from routes.user_routes import user_bp
 from routes.fitness_routes import fitness_bp
+from routes.analytics_routes import analytics_bp
+from routes.history_routes import history_bp
 
 # Initialize Flask app
 app = Flask(__name__)
@@ -18,7 +20,9 @@ swagger = Swagger(app, template_file="docs/swagger.yml")
 # Register blueprints
 app.register_blueprint(user_bp, url_prefix="/user")
 app.register_blueprint(fitness_bp, url_prefix="/fitness")
+app.register_blueprint(analytics_bp)
 
+app.register_blueprint(history_bp)
 @app.route("/")
 def home():
     return redirect("/apidocs/")

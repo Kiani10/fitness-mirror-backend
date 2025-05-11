@@ -36,6 +36,37 @@ class DietPlan(db.Model):
     day_number = db.Column(db.Integer, nullable=False)
     meal_type = db.Column(db.Enum("breakfast", "lunch", "dinner"), nullable=False)
     meal_description = db.Column(db.Text, nullable=False)
+    status = db.Column(db.Boolean, default=False)  # 0 = not done, 1 = done
     created_at = db.Column(db.TIMESTAMP, default=datetime.utcnow)
 
     planner = db.relationship("FitnessPlanner", backref="diet_plans")
+
+
+from models import db
+from datetime import datetime
+
+class ExerciseLog(db.Model):
+    __tablename__ = "exercise_logs"
+    __table_args__ = (
+        db.Index("idx_user_date", "user_id", "performed_at"),
+        db.Index("idx_exercise_only", "exercise_id"),
+    )
+
+    log_id              = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    exercise_id         = db.Column(db.Integer,
+                                    db.ForeignKey("exercise_plans.exercise_id", ondelete="CASCADE"),
+                                    nullable=False)
+    user_id             = db.Column(db.Integer,
+                                    db.ForeignKey("user_profiles.id", ondelete="CASCADE"),
+                                    nullable=False)
+    performed_at        = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+    # either reps-based or time-based; leave the other NULL
+    actual_reps         = db.Column(db.Integer)
+    actual_duration_sec = db.Column(db.Integer)
+
+    note                = db.Column(db.String(255))
+
+    # relationships (handy for joins / back-refs)
+    exercise            = db.relationship("ExercisePlan", backref="exercise_logs")
+    user                = db.relationship("UserProfile", backref="exercise_logs")
