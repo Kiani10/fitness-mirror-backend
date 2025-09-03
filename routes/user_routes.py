@@ -7,6 +7,14 @@ from helpers.functions import standard_response  # Import helper function
 
 user_bp = Blueprint("user", __name__)
 
+
+@user_bp.route("/all", methods=["GET"])
+def get_all_users():
+    users = UserProfile.query.all()
+    user_list = [user.to_dict() for user in users]
+
+    return jsonify(standard_response("success", "All users retrieved.", user_list)), 20
+
 @user_bp.route("/get", methods=["GET"])
 @swag_from("docs/swagger.yml", endpoint="/user/get")
 def get_user():
@@ -65,3 +73,21 @@ def upsert_user():
     db.session.commit()
 
     return jsonify(standard_response("success", "User created successfully.", new_user.to_dict())), 201
+
+
+@user_bp.route("/exists", methods=["GET"])
+@swag_from("docs/swagger.yml", endpoint="/user/exists")
+def check_user_exists():
+    """Check if user profile exists based on firebase_uid (query parameter)."""
+    firebase_uid = request.args.get("firebase_uid")
+
+    if not firebase_uid:
+        return jsonify(standard_response("error", "firebase_uid is required")), 400
+
+    user_exists = UserProfile.query.filter_by(firebase_uid=firebase_uid).first() is not None
+
+    return jsonify(standard_response(
+        "success",
+        "User exists." if user_exists else "User does not exist.",
+        {"exists": user_exists}
+    )), 200

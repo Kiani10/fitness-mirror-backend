@@ -52,21 +52,51 @@ class ExerciseLog(db.Model):
         db.Index("idx_exercise_only", "exercise_id"),
     )
 
-    log_id              = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    exercise_id         = db.Column(db.Integer,
-                                    db.ForeignKey("exercise_plans.exercise_id", ondelete="CASCADE"),
-                                    nullable=False)
-    user_id             = db.Column(db.Integer,
-                                    db.ForeignKey("user_profiles.id", ondelete="CASCADE"),
-                                    nullable=False)
-    performed_at        = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    log_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    exercise_id = db.Column(
+        db.Integer,
+        db.ForeignKey("exercise_plans.exercise_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("user_profiles.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    performed_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
 
-    # either reps-based or time-based; leave the other NULL
-    actual_reps         = db.Column(db.Integer)
+    # original tracking fields
+    actual_reps = db.Column(db.Integer)
     actual_duration_sec = db.Column(db.Integer)
+    note = db.Column(db.String(255))
 
-    note                = db.Column(db.String(255))
+    # ✅ NEW analytics fields
+    done_reps = db.Column(db.Integer, default=0)
+    correct_reps = db.Column(db.Integer, default=0)
+    incorrect_reps = db.Column(db.Integer, default=0)
 
-    # relationships (handy for joins / back-refs)
-    exercise            = db.relationship("ExercisePlan", backref="exercise_logs")
-    user                = db.relationship("UserProfile", backref="exercise_logs")
+    # relationships
+    exercise = db.relationship("ExercisePlan", backref="exercise_logs")
+    user = db.relationship("UserProfile", backref="exercise_logs")
+
+class StudentImages(db.Model):
+    __tablename__ = 'pStudentImages'
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.String(100), nullable=False)
+    img1 = db.Column(db.String, nullable=True)
+    img2 = db.Column(db.String, nullable=True)
+    img3 = db.Column(db.String, nullable=True)
+    img4 = db.Column(db.String, nullable=True)
+
+    def _repr_(self):
+        return f"<StudentImages(id={self.id}, student_id={self.student_id}, img1={self.img1}, img2={self.img2}, img3={self.img3}, img4={self.img4})>"
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'student_id': self.student_id,
+            'img1': self.img1,
+            'img2': self.img2,
+            'img3': self.img3,
+            'img4': self.img4
+            }

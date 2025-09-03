@@ -183,6 +183,10 @@ def add_exercise_log():
     reps         = data.get("actual_reps")
     duration     = data.get("actual_duration_sec")
     note         = data.get("note")
+    total_reps   =data.get("total_reps")
+    correct_rep =data.get("correct_reps")
+    incorrect_rep=data.get("incorrect_reps")
+
 
     # ---------------- basic validation ----------------
     if not (firebase_uid and exercise_id):
@@ -216,7 +220,11 @@ def add_exercise_log():
             performed_at=datetime.utcnow(),
             actual_reps=reps,
             actual_duration_sec=duration,
-            note=note
+            note=note,
+            done_reps=total_reps,
+            correct_reps=correct_rep,
+            incorrect_reps=incorrect_rep
+            
         )
         db.session.add(log)
         db.session.commit()
